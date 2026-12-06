@@ -211,7 +211,7 @@ def tmdl_measures() -> str:
         ("Weighted Pipeline Value", "SUM(fact_revenue_pipeline[weighted_pipeline_value])", "#,##0.00"),
         ("Open Opportunities", "COUNTROWS(fact_revenue_pipeline)", "#,##0"),
         ("Expected Renewal Value", "SUM(fact_renewal_radar[expected_renewal_value])", "#,##0.00"),
-        ("Early Warning Renewals", "SUM(fact_renewal_radar[early_warning_flag])", "#,##0"),
+        ("Early Warning Renewals","COUNTROWS(FILTER(fact_renewal_radar, fact_renewal_radar[early_warning_flag] = TRUE()))","#,##0",),
         ("Tracked Accounts", "COUNTROWS(fact_churn_signals)", "#,##0"),
         ("Avg Churn Risk Score", "AVERAGE(fact_churn_signals[churn_risk_score])", "0.0"),
         ("Spend Delta vs Prior", "SUM(fact_churn_signals[recent_vs_prior_spend_delta])", "+#,##0.00;-#,##0.00;0.00"),
